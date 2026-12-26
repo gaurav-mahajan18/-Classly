@@ -1,0 +1,69 @@
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  width: min(100% - (var(--space-8) * 2), var(--content-max-width));
+  margin: 0 auto;
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.page-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.page-content {
+  min-width: 0;
+  width: min(100%, var(--content-max-width));
+  margin: 0 auto;
+  padding: var(--space-8);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid--two,
+.grid--three,
+.grid--four {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.app-frame {
+  min-height: 100vh;
+}
+
+.app-main {
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+}
+
+.page-heading {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.page-heading > * {
+  min-width: 0;
+}

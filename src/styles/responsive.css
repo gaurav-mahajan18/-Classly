@@ -1,0 +1,195 @@
+@media (min-width: 640px) {
+  .grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Medium desktop and large tablet: keep cards readable before reducing to one column. */
+@media (min-width: 961px) and (max-width: 1250px) {
+  .subject-card-grid,
+  .task-card-grid,
+  .exam-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-performance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-content { padding-inline: clamp(var(--space-5), 3vw, var(--space-8)); }
+}
+
+@media (min-width: 960px) {
+  .grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 959px) {
+  .app-main { margin-left: 0; }
+  .sidebar { transform: translateX(-100%); transition: transform var(--transition-base); }
+  .sidebar-is-open .sidebar { transform: translateX(0); }
+  .sidebar__close,
+  .topbar__menu { display: inline-grid; }
+}
+
+@media (max-width: 1100px) {
+  .page-heading { gap: var(--space-4); }
+  .productivity-layout { grid-template-columns: minmax(0, 1fr); }
+  .productivity-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .settings-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .app-shell { width: 100%; padding: var(--space-5) var(--space-4); }
+  .page-content { padding: var(--space-5) var(--space-4); }
+  .card__header,
+  .card__body,
+  .card__footer,
+  .modal__header,
+  .modal__body,
+  .modal__footer { padding: var(--space-4); }
+  .modal__footer { flex-direction: column-reverse; }
+  .modal__footer .button { width: 100%; }
+  .toast-region { right: var(--space-4); bottom: var(--space-4); width: calc(100% - var(--space-8)); }
+  .topbar { min-height: 4.5rem; padding: var(--space-3) var(--space-4); }
+  .topbar__date,
+  .profile-trigger__text,
+  .profile-trigger__chevron { display: none; }
+  .topbar__actions { gap: var(--space-2); }
+  .page-heading { align-items: stretch; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .page-heading > .button { width: 100%; }
+  .subject-page-heading { align-items: stretch; flex-direction: column; }
+  .subject-page-heading .button { width: 100%; }
+  .subject-toolbar { grid-template-columns: 1fr; padding: var(--space-4); }
+  .subject-card-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid__full { grid-column: auto; }
+  .attendance-page-heading { align-items: stretch; flex-direction: column; }
+  .attendance-page-heading .cluster { width: 100%; }
+  .attendance-page-heading .button { flex: 1; }
+  .attendance-progress-card { padding: var(--space-4); }
+  .attendance-progress__heading { align-items: flex-start; flex-direction: column; gap: var(--space-1); }
+  .attendance-history-card .card__header .section-heading { align-items: stretch; flex-direction: column; }
+  .attendance-history-card .card__header .section-heading > .cluster { justify-content: space-between; }
+  .planner-page-heading { align-items: stretch; flex-direction: column; }
+  .planner-page-heading .button { flex: 1; }
+  .planner-toolbar { grid-template-columns: 1fr; padding: var(--space-4); }
+  .planner-view-tabs { overflow-x: auto; }
+  .planner-view-tab { white-space: nowrap; }
+  .task-card-grid { grid-template-columns: 1fr; }
+  .planner-calendar__cell { min-height: 3.25rem; font-size: 0.75rem; }
+  .planner-calendar__cell small { display: none; }
+  .exams-page-heading { align-items: stretch; flex-direction: column; }
+  .exams-page-heading .button { width: 100%; }
+  .exam-card-grid { grid-template-columns: 1fr; }
+  .exam-calendar__cell { min-height: 3.25rem; font-size: 0.75rem; }
+  .exam-calendar__cell small { display: none; }
+  .timetable-page-heading { align-items: stretch; flex-direction: column; }
+  .timetable-page-heading .button { width: 100%; }
+  .timetable-toolbar { align-items: stretch; flex-direction: column; }
+  .timetable-grid { grid-template-columns: 1fr; overflow-x: visible; }
+  .timetable-day { min-width: 0; min-height: auto; }
+  .dashboard-schedule-item { grid-template-columns: 1fr; gap: var(--space-1); }
+  .syllabus-page-heading { align-items: stretch; flex-direction: column; }
+  .syllabus-page-heading .button { flex: 1; }
+  .syllabus-toolbar { grid-template-columns: 1fr; padding: var(--space-4); }
+  .syllabus-subject-progress { grid-template-columns: 1fr; }
+  .syllabus-unit-grid { grid-template-columns: 1fr; }
+  .syllabus-topic-row { align-items: flex-start; flex-direction: column; }
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+  .task-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planner-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planner-search { grid-column: 1 / -1; }
+  .exam-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .syllabus-subject-progress { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .syllabus-unit-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 641px) and (max-width: 1100px) {
+  .subject-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .notes-layout { grid-template-columns: 1fr; }
+  .notes-sidebar { min-height: 0; }
+  .notes-sidebar .notes-list { max-height: 260px; overflow: auto; }
+  .notes-editor { min-height: 0; }
+  .notes-editor__empty { min-height: 360px; }
+}
+
+@media (max-width: 640px) {
+  .notes-editor { padding: var(--space-4); }
+  .notes-editor__footer { align-items: flex-start; flex-direction: column; }
+  .notes-editor__controls .input { max-width: none; width: 100%; }
+  .dashboard-performance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .productivity-layout { grid-template-columns: 1fr; }
+  .productivity-timer-card { padding: var(--space-4); }
+  .productivity-timer { padding: var(--space-8) var(--space-2); }
+  .productivity-history-item { align-items: flex-start; flex-direction: column; }
+  .settings-grid { grid-template-columns: 1fr; }
+  .data-actions, .export-tools { align-items: stretch; flex-direction: column; }
+  .data-actions .button, .export-tools .button, .export-tools .field { width: 100%; }
+}
+
+@media (max-width: 560px) {
+  :root { font-size: 15px; }
+  .page-content { padding: var(--space-5) var(--space-3); }
+  .topbar { gap: var(--space-2); padding-inline: var(--space-3); }
+  .topbar__leading,
+  .topbar__actions { gap: var(--space-2); }
+  .topbar__title { font-size: 1.125rem; }
+  .breadcrumb { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar__actions .icon-button { width: 2.125rem; height: 2.125rem; }
+  .card__header,
+  .card__body,
+  .card__footer { padding: var(--space-4); }
+  .metric-card { padding: var(--space-4); }
+  .metric-card__value { font-size: 1.75rem; }
+  .section-heading,
+  .attendance-progress__heading,
+  .attendance-calendar__heading,
+  .exam-calendar__heading,
+  .planner-calendar__heading,
+  .syllabus-unit-card__header { align-items: flex-start; flex-direction: column; }
+  .dashboard-performance-grid,
+  .productivity-side { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .subject-toolbar,
+  .planner-toolbar,
+  .syllabus-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .attendance-secondary-grid { grid-template-columns: minmax(0, 1fr); }
+  .attendance-subject-row__bar { grid-template-columns: minmax(0, 1fr); }
+  .attendance-subject-row__bar > span { text-align: left; }
+  .lecture-card { grid-template-columns: 3.75rem minmax(0, 1fr); gap: var(--space-2); padding: var(--space-3); }
+  .lecture-card__actions { justify-content: stretch; }
+  .lecture-card__actions .button { flex: 1; }
+  .timetable-day__header { padding: var(--space-3); }
+  .timetable-day__entries { padding: var(--space-2); }
+  .notes-editor__header { align-items: flex-start; }
+  .notes-editor__title { font-size: 1.25rem; }
+  .notes-editor__controls { align-items: stretch; flex-direction: column; }
+  .notes-editor__controls .input,
+  .notes-editor__controls .checkbox-label { max-width: none; width: 100%; }
+  .productivity-timer__display { font-size: clamp(3.5rem, 20vw, 5rem); }
+  .productivity-timer__actions { width: 100%; }
+  .productivity-timer__actions .button { flex: 1; }
+  .data-actions .button,
+  .export-tools .button,
+  .export-tools .field { min-width: 0; }
+}
+
+@media (min-width: 1600px) {
+  :root { --content-max-width: 1600px; }
+  .page-content { padding-inline: var(--space-10); }
+  .sidebar { width: 280px; }
+  .app-main { margin-left: 280px; }
+}
+
+@media (min-width: 2200px) {
+  :root { font-size: 17px; --content-max-width: 1760px; }
+}
