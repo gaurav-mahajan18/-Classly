@@ -39,6 +39,7 @@ appRoot.innerHTML = `
   </div>
 `;
 
+
 const pageRoot = appRoot.querySelector('[data-page-root]');
 const sidebarMount = appRoot.querySelector('[data-sidebar-mount]');
 const navbarMount = appRoot.querySelector('[data-navbar-mount]');
@@ -154,6 +155,8 @@ const toggleProfileMenu = () => {
 
 const setTheme = (theme) => {
   document.documentElement.dataset.theme = theme;
+  const accent = readApplicationData().settings?.accentColor || '#5b4bea';
+  document.documentElement.style.setProperty('--color-primary', theme === 'dark' ? '#10b981' : accent);
   const toggle = appRoot.querySelector('[data-theme-toggle]');
   if (toggle) toggle.textContent = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
   showToast({ message: `${theme === 'dark' ? 'Dark' : 'Light'} theme enabled.`, tone: 'primary' });
@@ -210,5 +213,5 @@ document.addEventListener('keydown', (event) => {
 
 const initialSettings = readApplicationData().settings;
 document.documentElement.dataset.theme = initialSettings.theme || 'light';
-document.documentElement.style.setProperty('--color-primary', initialSettings.accentColor || '#2563eb');
+document.documentElement.style.setProperty('--color-primary', initialSettings.theme === 'dark' ? '#10b981' : (initialSettings.accentColor || '#5b4bea'));
 

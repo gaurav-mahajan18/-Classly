@@ -9,6 +9,9 @@ export const showToast = ({ message, tone = 'primary' }) => {
   toast.setAttribute('role', tone === 'danger' ? 'alert' : 'status');
   toast.textContent = message;
   region.append(toast);
-  window.setTimeout(() => toast.remove(), 4200);
+  window.setTimeout(() => {
+    toast.classList.add('toast--leaving');
+    window.setTimeout(() => toast.remove(), 220);
+  }, 4200);
 };
 

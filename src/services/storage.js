@@ -29,7 +29,7 @@ const DEFAULT_SETTINGS = Object.freeze({
   dailyStudyGoalMinutes: 120,
   weeklyStudyGoalMinutes: 600,
   dateFormat: 'system',
-  accentColor: '#2563eb',
+  accentColor: '#5b4bea',
   backupReminderDays: 7,
   lastBackupAt: null,
   notifications: {

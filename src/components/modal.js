@@ -1,4 +1,5 @@
 let lastFocusedElement = null;
+let closeTimer = null;
 
 export const createModal = () => `
   <div class="modal-backdrop" data-modal-backdrop hidden>
@@ -18,6 +19,8 @@ export const openModal = ({ title = '', body = '' } = {}) => {
   const bodyElement = backdrop?.querySelector('[data-modal-body]');
 
   if (!backdrop || !titleElement || !bodyElement) return;
+  window.clearTimeout(closeTimer);
+  backdrop.classList.remove('modal-backdrop--closing');
   lastFocusedElement = document.activeElement;
   titleElement.textContent = typeof title === 'string' && title.trim() ? title : 'Classly dialog';
   bodyElement.innerHTML = typeof body === 'string' && body.trim()
@@ -29,7 +32,13 @@ export const openModal = ({ title = '', body = '' } = {}) => {
 
 export const closeModal = () => {
   const backdrop = document.querySelector('[data-modal-backdrop]');
-  if (backdrop) backdrop.hidden = true;
+  if (backdrop && !backdrop.hidden) {
+    backdrop.classList.add('modal-backdrop--closing');
+    closeTimer = window.setTimeout(() => {
+      backdrop.hidden = true;
+      backdrop.classList.remove('modal-backdrop--closing');
+    }, 180);
+  }
   if (typeof HTMLElement !== 'undefined' && lastFocusedElement instanceof HTMLElement && document.contains(lastFocusedElement)) lastFocusedElement.focus();
   lastFocusedElement = null;
 };
